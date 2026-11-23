@@ -7,5 +7,6 @@ Content-Type:请求体类型
     3.multipart/form-data(文件上传格式)
 Accept:告诉客户端可以接收哪些类型格式
 Authorization:认证头,用来放认证凭证
-X-Forwarded-For:客户端原始ip
-X-Real-IP:客户端原始ip与X-Forwarded-For类似
+X-Forwarded-For:客户端真实ip
+X-Real-IP:客户端真实ip与X-Forwarded-For类似
+Origin:检查源,用于跨域检测
