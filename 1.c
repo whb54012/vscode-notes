@@ -3,14 +3,14 @@
 int main(void)
 {
     double x, min;
-    printf("请输入 10 个实数（空格或回车分隔）：\n");
-
+    printf("Enter 10 real numbers: ");
     for (int i = 0; i < 10; i++) {
-        scanf("%lf", &x);
-        if (i == 0 || x < min)   // 第一个数先当最小值
-            min = x;
+        if (scanf("%lf", &x) != 1) {          /* 读失败就报错，别让脏值混进来 */
+            printf("\ninput error at No.%d\n", i + 1);
+            return 1;
+        }
+        if (i == 0 || x < min) min = x;
     }
-
-    printf("最小值是：%g\n", min);
+    printf("min = %.6g\n", min);
     return 0;
 }
